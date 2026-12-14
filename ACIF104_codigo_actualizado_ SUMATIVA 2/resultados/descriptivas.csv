@@ -1,0 +1,12 @@
+,ID OT,Fecha creación,Región,Familia de activo,Activo,Actividad,Criticidad,Problema detectado,Proveedor,Estado OT,Fecha inicio,Fecha término,ID incidencia,Costo real CLP,Tipo mantenimiento,Requiere repuesto,Año fabricación equipo
+count,3200,3200,3200,3200,3200,3200,3200,3200,3200,3200,2407,3094,3200,1757.0,3200,3200.0,3064.0
+unique,3200,,16,5,15,15,4,921,18,4,,,3200,,2,,
+top,OTF-001919,,Ñuble,Electricidad,Calefón industrial,verificar sensores y alimentación,Baja,Al iniciar el turno se observa ciclo de lavado incompleto en lavavajillas industrial; bomba pierde presión. Se recomienda confirmar la causa mediante pruebas controladas.,PROV_001,3. Finalizada,,,INCF-001919,,Correctivo,,
+freq,1,,226,664,238,238,811,11,416,2343,,,1,,1664,,
+mean,,2024-06-10 06:50:05.512499968,,,,,,,,,2024-06-19 10:23:32.729539072,2024-05-18 05:47:42.139624960,,259116.22083096186,,0.515625,2014.4050261096606
+min,,2022-01-01 03:04:00,,,,,,,,,2022-01-02 07:29:00,2022-01-03 05:23:00,,29300.0,,0.0,2004.0
+25%,,2023-03-29 13:04:45,,,,,,,,,2023-04-04 21:50:30,2023-03-19 18:48:30,,138700.0,,0.0,2010.0
+50%,,2024-06-12 00:06:00,,,,,,,,,2024-07-02 14:31:00,2024-05-18 02:38:30,,229600.0,,1.0,2014.0
+75%,,2025-08-31 09:15:00,,,,,,,,,2025-09-14 04:58:30,2025-07-23 05:47:30,,349700.0,,1.0,2019.0
+max,,2026-11-14 02:04:00,,,,,,,,,2026-11-12 14:23:00,2026-11-13 21:34:00,,789400.0,,1.0,2025.0
+std,,,,,,,,,,,,,,150604.33182750293,,0.4998339048913145,5.462912160310988

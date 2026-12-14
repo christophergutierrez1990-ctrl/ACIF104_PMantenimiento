@@ -1,0 +1,18 @@
+,tipo,nulos,porcentaje,unicos
+ID OT,object,0,0.0,3200
+Fecha creación,datetime64[ns],0,0.0,3198
+Región,object,0,0.0,16
+Familia de activo,object,0,0.0,5
+Activo,object,0,0.0,15
+Actividad,object,0,0.0,15
+Criticidad,object,0,0.0,4
+Problema detectado,object,0,0.0,921
+Proveedor,object,0,0.0,18
+Estado OT,object,0,0.0,4
+Fecha inicio,datetime64[ns],793,24.78125,2407
+Fecha término,datetime64[ns],106,3.3125,3092
+ID incidencia,object,0,0.0,3200
+Costo real CLP,float64,1443,45.09375,1463
+Tipo mantenimiento,object,0,0.0,2
+Requiere repuesto,int64,0,0.0,2
+Año fabricación equipo,float64,136,4.25,22

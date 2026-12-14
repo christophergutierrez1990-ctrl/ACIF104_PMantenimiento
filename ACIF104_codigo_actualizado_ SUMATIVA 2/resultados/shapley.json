@@ -1,0 +1,30 @@
+[
+  {
+    "real": "PROV_005",
+    "predicho": "PROV_005",
+    "base": 0.9943950543579573,
+    "probabilidad": 0.9875867913948599,
+    "contribuciones": {
+      "Región": 7.785019337179955e-05,
+      "Familia de activo": 0.0,
+      "Actividad": -0.0009287423599496543,
+      "Criticidad": 0.0,
+      "Tipo mantenimiento": 0.000944364696533038,
+      "Año fabricación equipo": -0.006901735493052517
+    }
+  },
+  {
+    "real": "PROV_018",
+    "predicho": "PROV_013",
+    "base": 6.639358273891235e-05,
+    "probabilidad": 0.8539423522565899,
+    "contribuciones": {
+      "Región": 0.3453087576557286,
+      "Familia de activo": 0.3430914726421343,
+      "Actividad": 0.21396158718993533,
+      "Criticidad": -0.026874062753647336,
+      "Tipo mantenimiento": -0.04978396854022362,
+      "Año fabricación equipo": 0.028172172479923707
+    }
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "seleccion": {
+    "modelo": "Residual",
+    "h": 32,
+    "regularizacion": 0.001,
+    "balanceo": "under",
+    "epoch": 24,
+    "segundos": 0.45185343700040903,
+    "ms": 0.04898559999067705,
+    "parametros": 4114,
+    "accuracy": 0.7354166666666667,
+    "f1": 0.6302379653798714,
+    "recall": 0.6543828349168874,
+    "precision": 0.6428274987798797,
+    "top3": 0.9729166666666667,
+    "logloss": 0.6916782285863978
+  },
+  "prueba": {
+    "accuracy": 0.7375,
+    "f1": 0.6185643880585112,
+    "recall": 0.6398253038082231,
+    "precision": 0.6238435980753664,
+    "top3": 0.9666666666666667,
+    "logloss": 0.6675636777296572
+  },
+  "criterio": "F1 macro validacion, desempate log loss",
+  "nota": "Prueba hist\u00f3rica previamente consultada; no constituye evaluaci\u00f3n externa independiente."
+}

@@ -1,0 +1,27 @@
+{
+  "rows": 3200,
+  "train": 2240,
+  "validation": 480,
+  "test": 480,
+  "validation_metrics": {
+    "accuracy": 0.725,
+    "macro_f1": 0.6157,
+    "macro_precision": 0.6219,
+    "macro_recall": 0.6335
+  },
+  "test_metrics": {
+    "accuracy": 0.7208,
+    "macro_f1": 0.5861,
+    "macro_precision": 0.5952,
+    "macro_recall": 0.5935
+  },
+  "features": [
+    "Región",
+    "Familia de activo",
+    "Actividad",
+    "Criticidad",
+    "Tipo mantenimiento",
+    "Año fabricación equipo"
+  ],
+  "classes": 18
+}
