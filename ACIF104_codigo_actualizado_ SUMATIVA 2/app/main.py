@@ -1,6 +1,10 @@
 
 from pathlib import Path
 from time import perf_counter
+import json
+from functools import lru_cache
+import torch
+from torch import nn
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
@@ -8,7 +12,8 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL_PATH = ROOT/"models/model.joblib"
+ART = ROOT/"resultados_nuevos"
+FILES = ["modelo.pt", "preprocesador.joblib", "clases.json", "seleccion.json"]
 app = FastAPI(title="ACIF104 - Recomendador académico de proveedores")
 stats = {"requests":0,"errors":0,"total_latency_ms":0.0}
 class Order(BaseModel):
@@ -19,10 +24,39 @@ class Order(BaseModel):
     mantenimiento: str
     anio: int = Field(ge=1900,le=2100)
 
+class Residual(nn.Module):
+    def __init__(self, d, h, k):
+        super().__init__()
+        self.inp = nn.Linear(d, h)
+        self.block = nn.Sequential(nn.Linear(h,h), nn.ReLU(), nn.Linear(h,h))
+        self.out = nn.Linear(h,k)
+    def forward(self,x):
+        a = self.inp(x).relu()
+        return self.out((a+self.block(a)).relu())
+
+class Predictor:
+    def __init__(self):
+        self.classes_ = json.loads((ART/"clases.json").read_text())
+        self.pre = joblib.load(ART/"preprocesador.joblib")
+        cfg = json.loads((ART/"seleccion.json").read_text())["seleccion"]
+        if cfg["modelo"] != "Residual":
+            raise ValueError("Checkpoint no residual")
+        state = torch.load(ART/"modelo.pt", map_location="cpu", weights_only=True)
+        self.model = Residual(state["inp.weight"].shape[1], cfg["h"], len(self.classes_))
+        self.model.load_state_dict(state)
+        self.model.eval()
+    def predict_proba(self,x):
+        a = self.pre.transform(x)
+        if hasattr(a,"toarray"):
+            a = a.toarray()
+        with torch.inference_mode():
+            return self.model(torch.as_tensor(a,dtype=torch.float32)).softmax(1).numpy()
+
+@lru_cache(maxsize=1)
 def load_model():
-    if not MODEL_PATH.exists():
-        raise HTTPException(503,"Primero ejecute: python train.py")
-    return joblib.load(MODEL_PATH)
+    if not all((ART/f).is_file() for f in FILES):
+        raise HTTPException(503,"Primero ejecute: python nuevos_experimentos.py")
+    return Predictor()
 
 def row(o):
     return {"Región":o.region,"Familia de activo":o.familia,"Actividad":o.actividad,"Criticidad":o.criticidad,"Tipo mantenimiento":o.mantenimiento,"Año fabricación equipo":o.anio}
@@ -32,7 +66,11 @@ def index():
     return (ROOT/"app/index.html").read_text(encoding="utf8")
 @app.get("/health")
 def health():
-    return {"status":"ok" if MODEL_PATH.exists() else "model_missing","model_ready":MODEL_PATH.exists()}
+    try:
+        load_model()
+        return {"status":"ok","model_ready":True,"modelo":"Residual"}
+    except Exception:
+        return {"status":"model_unavailable","model_ready":False}
 @app.get("/metrics")
 def metrics():
     return {**stats,"mean_latency_ms":round(stats["total_latency_ms"]/max(stats["requests"],1),2)}
@@ -55,7 +93,7 @@ def predict(order:Order):
             changed[field]=refs[field]
             delta=float(p[best]-model.predict_proba(changed)[0,best])
             changes.append({"variable":field,"cambio_probabilidad":round(delta,4)})
-        return {"top3":top,"explicacion_aproximada":changes,"advertencia":"Datos sintéticos; explicación por perturbación, no SHAP ni causalidad.","latencia_ms":round((perf_counter()-t)*1000,2)}
+        return {"modelo":"Residual","top3":top,"explicacion_aproximada":changes,"advertencia":"Datos sintéticos; explicación por perturbación, no SHAP ni causalidad.","latencia_ms":round((perf_counter()-t)*1000,2)}
     except Exception:
         stats["errors"]+=1
         raise
