@@ -1,33 +1,29 @@
-# ACIF104 — Recomendación académica de proveedores
+# ACIF104 — Sumativa 2
 
-Prototipo de apoyo a la asignación de órdenes de trabajo. **Los datos son sintéticos**; no usar para asignaciones reales.
+Prototipo académico de recomendación de proveedores con datos sintéticos. No usar para asignaciones reales.
 
-## Ejecutar (Python 3.10 o superior)
+## Ejecución
+
+Desde esta carpeta, con Python 3.13 (entorno experimental utilizado):
 
 ```bash
 python -m venv .venv
-# Windows: .venv\\Scripts\\activate
+# Windows: .venv\Scripts\activate
 # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-python train.py
 python -m uvicorn app.main:app --reload
 ```
 
-Abrir http://127.0.0.1:8000 y probar el formulario. API interactiva: http://127.0.0.1:8000/docs
+Abrir http://127.0.0.1:8000. API: /docs, /predict, /health, /metrics.
 
-Rutas: `POST /predict`, `GET /health`, `GET /metrics`.
+El backend carga el checkpoint residual, preprocesador, clases y configuración de resultados_nuevos/. No requiere reentrenar si los archivos publicados están presentes. Reiniciar el servidor después de reentrenar. La interfaz muestra Top-3, puntuaciones y contribuciones por perturbación (no SHAP ni causalidad).
 
-## CRISP-DM
+## Reproducción
 
-Comprensión del negocio: sugerir proveedores, no asignar automáticamente.
-Comprensión de datos: archivo Excel sintético (hoja `Listado OT`).
-Preparación: seis predictores disponibles al crear la OT; evitar fuga desde estado, fechas de cierre y costos.
-Modelado: MLP con 32 neuronas, sobremuestreo exclusivo en entrenamiento.
-Evaluación: división temporal 70/15/15 y métricas en `models/metrics.json` después del entrenamiento.
-Despliegue: FastAPI y formulario HTML local.
+- python train.py: MLP histórico.
+- python experimentos.py: experimentos históricos en resultados/.
+- python nuevos_experimentos.py: comparación de regresión logística, Random Forest, boosting, MLP, residual y atención tabular; búsqueda de hiperparámetros y balanceo en resultados_nuevos/.
 
-**Importante:** los resultados al reentrenar pueden diferir de los publicados en el informe anterior. Este código es una reconstrucción reproducible, no una copia del código experimental original. La explicación por perturbación no equivale a SHAP. El monitoreo mide uso y errores, no calidad predictiva en producción. No exponer el servidor a Internet sin autenticación.
+Partición cronológica 70/15/15, seis predictores disponibles al crear la OT. Selección neuronal por F1 macro de validación y desempate por log loss. Red residual: 32 unidades, regularización 0,001, submuestreo, época seleccionada 24. F1 macro validación 63,02 %, prueba 61,86 %, Top-3 prueba 96,67 %. La prueba histórica ya fue consultada; no es evaluación externa independiente.
 
-
-## Experimentos de revisión
-Ejecutar `python experimentos.py`. Resultados en `resultados/`. Las tres redes comparadas son MLP de distinta profundidad; no se implementan atención ni residual.
+Ver [documentación experimental](README_experimentos.md). La integración residual está publicada en código; falta verificar su ejecución integral HTTP. No exponer a Internet sin autenticación. El monitoreo es en memoria y no mide calidad predictiva en producción.
