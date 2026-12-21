@@ -1,11 +1,14 @@
-fastapi>=0.110,<1
-uvicorn>=0.27,<1
-pandas>=2.0,<3
-openpyxl>=3.1,<4
-scikit-learn>=1.3,<2
-joblib>=1.3,<2
-numpy>=1.24,<3
-
-matplotlib>=3.7,<4
-
-torch>=2.0,<3
+# Versiones directas verificadas en Python 3.12.16 (CPU).
+fastapi==0.141.1
+uvicorn==0.52.1
+pandas==2.2.3
+openpyxl==3.1.5
+scikit-learn==1.8.0
+joblib==1.5.3
+numpy==2.3.5
+matplotlib==3.10.8
+torch==2.10.0
+pydantic==2.13.4
+starlette==1.6.0
+scipy==1.17.0
+httpx==0.28.1
