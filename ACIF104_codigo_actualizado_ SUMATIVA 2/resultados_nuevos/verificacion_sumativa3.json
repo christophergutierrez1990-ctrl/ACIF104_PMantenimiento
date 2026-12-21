@@ -1,0 +1,129 @@
+{
+  "n_prueba": 480,
+  "metricas": {
+    "accuracy": 0.7375,
+    "f1": 0.6185643880585112,
+    "recall": 0.6398253038082231,
+    "precision": 0.6238435980753664,
+    "top3": 0.9666666666666667,
+    "logloss": 0.6675636887327916
+  },
+  "casos": {
+    "error": {
+      "orden": {
+        "region": "Coquimbo",
+        "familia": "Climatización",
+        "actividad": "inspeccionar filtros y correas",
+        "criticidad": "Crítica",
+        "mantenimiento": "Preventivo",
+        "anio": 2016
+      },
+      "proveedor_registrado": "PROV_018",
+      "resultado": {
+        "modelo": "Residual",
+        "top3": [
+          {
+            "proveedor": "PROV_013",
+            "probabilidad": 0.734324
+          },
+          {
+            "proveedor": "PROV_018",
+            "probabilidad": 0.222762
+          },
+          {
+            "proveedor": "PROV_008",
+            "probabilidad": 0.036647
+          }
+        ],
+        "explicacion_aproximada": [
+          {
+            "variable": "Región",
+            "cambio_probabilidad": 0.137245
+          },
+          {
+            "variable": "Familia de activo",
+            "cambio_probabilidad": 0.356439
+          },
+          {
+            "variable": "Actividad",
+            "cambio_probabilidad": 0.315618
+          },
+          {
+            "variable": "Criticidad",
+            "cambio_probabilidad": 0.004574
+          },
+          {
+            "variable": "Tipo mantenimiento",
+            "cambio_probabilidad": -0.089464
+          },
+          {
+            "variable": "Año fabricación equipo",
+            "cambio_probabilidad": 0.008535
+          }
+        ],
+        "metodo_explicacion": "Shapley exacto con referencia fija",
+        "probabilidad_referencia": 0.001377,
+        "advertencia": "Datos sintéticos. Atribución de referencia fija, no causal ni SHAP condicional.",
+        "latencia_ms": 6.38
+      }
+    },
+    "acierto": {
+      "orden": {
+        "region": "Valparaíso",
+        "familia": "Sanitaria",
+        "actividad": "inspeccionar acoples",
+        "criticidad": "Baja",
+        "mantenimiento": "Preventivo",
+        "anio": 2010
+      },
+      "proveedor_registrado": "PROV_005",
+      "resultado": {
+        "modelo": "Residual",
+        "top3": [
+          {
+            "proveedor": "PROV_005",
+            "probabilidad": 0.962835
+          },
+          {
+            "proveedor": "PROV_010",
+            "probabilidad": 0.023055
+          },
+          {
+            "proveedor": "PROV_015",
+            "probabilidad": 0.013898
+          }
+        ],
+        "explicacion_aproximada": [
+          {
+            "variable": "Región",
+            "cambio_probabilidad": -0.004079
+          },
+          {
+            "variable": "Familia de activo",
+            "cambio_probabilidad": 0.0
+          },
+          {
+            "variable": "Actividad",
+            "cambio_probabilidad": 0.022441
+          },
+          {
+            "variable": "Criticidad",
+            "cambio_probabilidad": 0.0
+          },
+          {
+            "variable": "Tipo mantenimiento",
+            "cambio_probabilidad": -0.007903
+          },
+          {
+            "variable": "Año fabricación equipo",
+            "cambio_probabilidad": -0.000621
+          }
+        ],
+        "metodo_explicacion": "Shapley exacto con referencia fija",
+        "probabilidad_referencia": 0.952998,
+        "advertencia": "Datos sintéticos. Atribución de referencia fija, no causal ni SHAP condicional.",
+        "latencia_ms": 6.11
+      }
+    }
+  }
+}
