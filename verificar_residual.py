@@ -1,6 +1,8 @@
 """Reevalúa el checkpoint publicado, sin entrenar ni modificar sus pesos."""
 import json
 import math
+import os
+from tempfile import TemporaryDirectory
 from pathlib import Path
 
 import numpy as np
@@ -61,4 +63,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    with TemporaryDirectory() as temp:
+        os.environ["ACIF104_MONITOR_DB"] = temp + "/verification.sqlite3"
+        main()

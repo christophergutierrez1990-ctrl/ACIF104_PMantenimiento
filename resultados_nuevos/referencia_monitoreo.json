@@ -1,0 +1,69 @@
+{
+  "version": "97609f61df05027d5a05f516d26d75ef0b7638d20c7648ec602c0d8979735dca",
+  "n_entrenamiento": 2240,
+  "bins_anio": [
+    2009.0,
+    2014.0,
+    2018.0
+  ],
+  "distribuciones": {
+    "region": {
+      "Antofagasta": 0.059821428571428574,
+      "Arica y Parinacota": 0.06517857142857143,
+      "Atacama": 0.05714285714285714,
+      "Aysén": 0.06294642857142857,
+      "Biobío": 0.06741071428571428,
+      "Coquimbo": 0.06205357142857143,
+      "La Araucanía": 0.055357142857142855,
+      "Los Lagos": 0.055357142857142855,
+      "Los Ríos": 0.06651785714285714,
+      "Magallanes": 0.06160714285714286,
+      "Maule": 0.06160714285714286,
+      "Metropolitana": 0.06473214285714286,
+      "O'Higgins": 0.05669642857142857,
+      "Tarapacá": 0.060714285714285714,
+      "Valparaíso": 0.06964285714285715,
+      "Ñuble": 0.07321428571428572
+    },
+    "familia": {
+      "Climatización": 0.20401785714285714,
+      "Electricidad": 0.20401785714285714,
+      "Gastronomía": 0.1888392857142857,
+      "Refrigeración": 0.19508928571428572,
+      "Sanitaria": 0.2080357142857143
+    },
+    "actividad": {
+      "evaluar driver y alimentación": 0.06339285714285714,
+      "evaluar resistencias y conexiones": 0.07276785714285715,
+      "inspeccionar acoples": 0.06294642857142857,
+      "inspeccionar bomba y filtros": 0.06428571428571428,
+      "inspeccionar filtros y correas": 0.07366071428571429,
+      "inspeccionar sistema de deshielo": 0.06696428571428571,
+      "medir carga y revisar aprietes": 0.07098214285714285,
+      "revisar burletes y termostato": 0.06383928571428571,
+      "revisar control de temperatura": 0.05178571428571429,
+      "revisar impulsor y sello": 0.06919642857142858,
+      "revisar sistema de arranque": 0.06964285714285715,
+      "revisar ventilación y sensores": 0.06830357142857142,
+      "verificar circuito de refrigeración": 0.06428571428571428,
+      "verificar rodamientos y ductos": 0.06205357142857143,
+      "verificar sensores y alimentación": 0.07589285714285714
+    },
+    "criticidad": {
+      "Alta": 0.24776785714285715,
+      "Baja": 0.2526785714285714,
+      "Crítica": 0.25089285714285714,
+      "Media": 0.2486607142857143
+    },
+    "mantenimiento": {
+      "Correctivo": 0.5116071428571428,
+      "Preventivo": 0.48839285714285713
+    },
+    "anio": {
+      "0": 0.2080357142857143,
+      "1": 0.2638392857142857,
+      "2": 0.24821428571428572,
+      "3": 0.2799107142857143
+    }
+  }
+}

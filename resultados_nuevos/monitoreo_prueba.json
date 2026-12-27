@@ -1,0 +1,55 @@
+{
+  "version": "97609f61df05",
+  "ventana": 500,
+  "n": 459,
+  "n_etiquetadas": 459,
+  "cobertura_etiquetas": 1.0,
+  "rendimiento": {
+    "accuracy": 0.7342047930283224,
+    "top3": 0.9651416122004357,
+    "f1_macro_18": 0.618736517815969,
+    "clases_observadas": 18
+  },
+  "rendimiento_estado": "informativo",
+  "deriva": {
+    "region": {
+      "distancia_tv": 0.0723924291938998,
+      "estado": "sin_alerta"
+    },
+    "familia": {
+      "distancia_tv": 0.03444405539993775,
+      "estado": "sin_alerta"
+    },
+    "actividad": {
+      "distancia_tv": 0.06310788204170557,
+      "estado": "sin_alerta"
+    },
+    "criticidad": {
+      "distancia_tv": 0.006285986616868966,
+      "estado": "sin_alerta"
+    },
+    "mantenimiento": {
+      "distancia_tv": 0.008339169000933705,
+      "estado": "sin_alerta"
+    },
+    "anio": {
+      "distancia_tv": 0.20788398692810456,
+      "estado": "alerta"
+    }
+  },
+  "umbral_tv": 0.2,
+  "min_muestra": 30,
+  "latencia_p50_ms": 6.75,
+  "latencia_p95_ms": 45.69799999999999,
+  "advertencia": "La etiqueta es proveedor observado, no calidad contractual. Deriva marginal no demuestra caída de rendimiento.",
+  "origen": "Reproducción de prueba histórica sintética; no producción",
+  "omitidas": 21,
+  "dimensionamiento_sintetico": {
+    "ordenes": 3200,
+    "proveedores": 18,
+    "combinaciones": 240,
+    "combinaciones_con_multiples_proveedores": 114,
+    "ordenes_en_combinaciones_multiples": 1504,
+    "nota": "Multiplicidad histórica sintética, no error ni tiempo de asignación real."
+  }
+}
